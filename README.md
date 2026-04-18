@@ -1,4 +1,4 @@
-# Spareshop (SS) — Backend
+# Car-Spare-Shop-App (SS) — Backend
 
 Backend API for **Spareshop (SS)**, built with Node.js/Express and MongoDB. It provides authentication (JWT), product management, a shopping cart, and **orders** (checkout).
 
@@ -23,10 +23,10 @@ Backend API for **Spareshop (SS)**, built with Node.js/Express and MongoDB. It p
 Cart  →  Checkout (create order)  →  Order saved  →  Cart cleared
 ```
 
-- **`items`** on an order are a **snapshot** of what was in the cart at checkout time (product IDs + quantities). The live cart can change later; the order record does not.
-- **`totalPrice`** is **calculated once on the server** when the order is created (sum of `price × quantity` from each product). Clients must not be trusted to send the total.
-- **`status`** defaults to `pending` and is intended for **future admin / fulfillment** workflows (e.g. shipped, delivered).
-- **`shippingAddress`** is **checkout / delivery** information supplied when placing the order.
+- `**items**` on an order are a **snapshot** of what was in the cart at checkout time (product IDs + quantities). The live cart can change later; the order record does not.
+- `**totalPrice`** is **calculated once on the server** when the order is created (sum of `price × quantity` from each product). Clients must not be trusted to send the total.
+- `**status`** defaults to `pending` and is intended for **future admin / fulfillment** workflows (e.g. shipped, delivered).
+- `**shippingAddress`** is **checkout / delivery** information supplied when placing the order.
 
 ### What happens when you call `POST /api/orders` (`createOrder`)
 
@@ -95,15 +95,15 @@ cd backend
 npm install
 ```
 
-2. Create a `.env` file in `backend/`:
+1. Create a `.env` file in `backend/`:
 
 ```bash
-MONGO_URI=your_mongodb_connection_string
+MONGODB_URI=your_mongodb_connection_string
 JWT_SECRET=your_long_random_secret
 PORT=5000
 ```
 
-3. Start the server:
+1. Start the server:
 
 - **Development** (nodemon):
 
@@ -121,27 +121,27 @@ The server listens on `PORT` (defaults to **5000**) and mounts routes under `/ap
 
 ## Environment variables
 
-- **`MONGO_URI`**: MongoDB connection string used by the database connector.
-- **`JWT_SECRET`**: Secret used to sign/verify JWTs (required for login + protected routes).
+- `**MONGODB_URI`**: MongoDB connection string used by the database connector.
+- `**JWT_SECRET**`: Secret used to sign/verify JWTs (required for login + protected routes).
 
 Optional (supported by the codebase):
 
-- **`PORT`**: Server port (default `5000`).
-- **`JWT_EXPIRES_IN`**: JWT expiry (default `7d`).
-- **`CORS_ORIGIN`**: Allowed origin for CORS (if unset, allows all origins).
-- **`CORS_CREDENTIALS`**: Set to `true` to enable credentials in CORS when `CORS_ORIGIN` is set.
+- `**PORT**`: Server port (default `5000`).
+- `**JWT_EXPIRES_IN**`: JWT expiry (default `7d`).
+- `**CORS_ORIGIN**`: Allowed origin for CORS (if unset, allows all origins).
+- `**CORS_CREDENTIALS**`: Set to `true` to enable credentials in CORS when `CORS_ORIGIN` is set.
 
 ## Available APIs
 
-All endpoints are prefixed with **`/api`**.
+All endpoints are prefixed with `**/api**`.
 
 ### Auth (public)
 
 - **POST** `/api/auth/register` — Create an account  
-  Body: `{ "name": "...", "email": "...", "password": "..." }`
+Body: `{ "name": "...", "email": "...", "password": "..." }`
 - **POST** `/api/auth/login` — Login and receive a JWT  
-  Body: `{ "email": "...", "password": "..." }`  
-  Response: `{ "token": "...", "user": { "id", "name", "email", "role" } }`
+Body: `{ "email": "...", "password": "..." }`  
+Response: `{ "token": "...", "user": { "id", "name", "email", "role" } }`
 
 ### Products (protected)
 
@@ -177,10 +177,10 @@ All product routes require: `Authorization: Bearer <token>`
 All cart routes require: `Authorization: Bearer <token>`
 
 - **POST** `/api/cart` — Add item to cart (or increase quantity)  
-  Body: `{ "productId": "<productId>", "quantity": 2 }`
+Body: `{ "productId": "<productId>", "quantity": 2 }`
 - **GET** `/api/cart` — Get the logged-in user’s cart (items populated with product details)
 - **PUT** `/api/cart` — Update quantity of an item  
-  Body: `{ "productId": "<productId>", "quantity": 1 }`
+Body: `{ "productId": "<productId>", "quantity": 1 }`
 - **DELETE** `/api/cart/:productId` — Remove an item from the cart
 
 ### Orders (protected)
@@ -188,8 +188,8 @@ All cart routes require: `Authorization: Bearer <token>`
 All order routes require: `Authorization: Bearer <token>`
 
 - **POST** `/api/orders` — Create an order from the current cart (checkout)  
-  Body: `{ "shippingAddress": "123 Main St, City" }`  
-  Requires a non-empty cart. On success, returns the new order (with `items.product` populated) and **clears the cart**.
+Body: `{ "shippingAddress": "123 Main St, City" }`  
+Requires a non-empty cart. On success, returns the new order (with `items.product` populated) and **clears the cart**.
 - **GET** `/api/orders` — List all orders for the logged-in user (newest first)
 - **GET** `/api/orders/:id` — Get one order by ID (only if it belongs to the logged-in user)
 
@@ -204,3 +204,4 @@ All order routes require: `Authorization: Bearer <token>`
 ### Health (public)
 
 - **GET** `/api/health` — Basic health check
+
